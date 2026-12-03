@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+
 const GameSelector = () => {
   const styles = {
-    reset: { boxSizing: 'border-box', margin: 0, padding: 0, fontFamily: "'Tajawal', sans-serif" },
     body: {
       backgroundColor: '#0b0a0d',
       backgroundImage: `
@@ -13,12 +13,14 @@ const GameSelector = () => {
       minHeight: '100vh',
       width: '100vw',
       display: 'flex',
+      flexDirection: 'column',
       justifyContent: 'center',
       alignItems: 'center',
       padding: '20px',
       overflowX: 'hidden',
       position: 'relative',
       boxSizing: 'border-box',
+      fontFamily: "'Tajawal', sans-serif",
     },
     backgroundDecoration: {
       position: 'absolute',
@@ -38,7 +40,7 @@ const GameSelector = () => {
       maxWidth: '480px',
       textAlign: 'center',
       zIndex: 1,
-      padding: '30px 10px',
+      padding: '30px 10px 10px',
       boxSizing: 'border-box',
       fontFamily: "'Tajawal', sans-serif",
     },
@@ -47,9 +49,8 @@ const GameSelector = () => {
       fontWeight: 800,
       color: '#e5c158',
       textShadow: '0 2px 10px rgba(229, 193, 88, 0.2)',
-      marginBottom: '40px',
-      letterSpacing: '0.5px',
       margin: '0 0 40px 0',
+      letterSpacing: '0.5px',
     },
     gamesGrid: {
       display: 'flex',
@@ -128,18 +129,43 @@ const GameSelector = () => {
       height: '100px',
       filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.5))',
     },
+    footerLinkWrapper: {
+      marginTop: '36px',
+      zIndex: 1,
+      textAlign: 'center',
+    },
+    footerLink: {
+      color: '#e5c158',
+      fontSize: '17px',
+      fontWeight: 700,
+      textDecoration: 'none',
+      borderBottom: '1px solid rgba(229, 193, 88, 0.45)',
+      paddingBottom: '3px',
+      transition: 'color 0.2s ease, border-color 0.2s ease, transform 0.2s ease',
+      display: 'inline-block',
+    },
+    footerLinkHover: {
+      color: '#ffd700',
+      borderBottomColor: '#ffd700',
+      transform: 'translateY(-2px)',
+    },
   };
+
   const [hoveredCard, setHoveredCard] = React.useState(null);
+  const [isFooterHovered, setIsFooterHovered] = React.useState(false);
+
   const getCardStyle = (id) => {
-    return hoveredCard === id 
+    return hoveredCard === id
       ? { ...styles.gameCard, ...styles.gameCardHover }
       : styles.gameCard;
   };
+
   const getIconBoxStyle = (id) => {
     return hoveredCard === id
       ? { ...styles.iconBox, ...styles.iconBoxHover }
       : styles.iconBox;
   };
+
   return (
     <>
       <style>{`
@@ -154,13 +180,13 @@ const GameSelector = () => {
           box-sizing: border-box;
         }
       `}</style>
-      <div style={styles.body}>
+      <div style={styles.body} dir="rtl">
         <div style={styles.backgroundDecoration} />
         <div style={styles.mainContainer}>
           <h1 style={styles.title}>اختر لعبتك المفضلة</h1>
           <div style={styles.gamesGrid}>
-            <Link 
-              to="/puzzle" 
+            <Link
+              to="/puzzle"
               style={getCardStyle('puzzle')}
               onMouseEnter={() => setHoveredCard('puzzle')}
               onMouseLeave={() => setHoveredCard(null)}
@@ -177,8 +203,9 @@ const GameSelector = () => {
               <div style={styles.gameTitle}>لعبة الفازل</div>
               <div style={styles.gameSubtitle}>(Puzzle)</div>
             </Link>
-            <Link 
-              to="/matching" 
+
+            <Link
+              to="/matching"
               style={getCardStyle('matching')}
               onMouseEnter={() => setHoveredCard('matching')}
               onMouseLeave={() => setHoveredCard(null)}
@@ -202,8 +229,26 @@ const GameSelector = () => {
             </Link>
           </div>
         </div>
+
+        <div style={styles.footerLinkWrapper}>
+          <a
+            href="https://vogue-desing.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={
+              isFooterHovered
+                ? { ...styles.footerLink, ...styles.footerLinkHover }
+                : styles.footerLink
+            }
+            onMouseEnter={() => setIsFooterHovered(true)}
+            onMouseLeave={() => setIsFooterHovered(false)}
+          >
+            زوروا موقعنا
+          </a>
+        </div>
       </div>
     </>
   );
 };
+
 export default GameSelector;
